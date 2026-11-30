@@ -116,6 +116,9 @@
         .brand-white {
             color: #FFFFFF !important;
         }
+        .print-only {
+            display: none;
+        }
         /* Custom scrollbar for dark ocean green theme */
         ::-webkit-scrollbar {
             width: 8px;
@@ -137,12 +140,99 @@
         .remediation-item:last-child {
             border-bottom: none;
         }
+
+        /* Executive Print / PDF Formatting */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 14mm;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #111827 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            #main-content {
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            #report-screen {
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+            #report-card-container {
+                background-color: #FFFFFF !important;
+                color: #111827 !important;
+                border: 1px solid #CBD5E1 !important;
+                box-shadow: none !important;
+                padding: 16px !important;
+            }
+            #report-card-container h2,
+            #report-card-container h3 {
+                color: #01322B !important;
+            }
+            #report-card-container p,
+            #report-card-container span {
+                color: #1F2937 !important;
+            }
+            .print-brand-header {
+                background-color: #01322B !important;
+                color: #FFFFFF !important;
+                padding: 14px 18px !important;
+                border-radius: 6px !important;
+                margin-bottom: 16px !important;
+            }
+            .print-brand-header .brand-white {
+                color: #FFFFFF !important;
+            }
+            .print-brand-header .print-sub {
+                color: #E5E7EB !important;
+            }
+            .summary-box {
+                background-color: #F8FAFC !important;
+                border: 1px solid #CBD5E1 !important;
+                break-inside: avoid;
+            }
+            .hash-box {
+                background-color: #F1F5F9 !important;
+                border: 1px solid #CBD5E1 !important;
+                break-inside: avoid;
+            }
+            #report-integrity-hash {
+                color: #01322B !important;
+                font-weight: bold !important;
+            }
+            .chart-section {
+                break-inside: avoid;
+            }
+            .remediation-item {
+                border-bottom: 1px solid #E2E8F0 !important;
+                padding: 10px 0 !important;
+                break-inside: avoid;
+            }
+            .status-fail {
+                color: #B91C1C !important;
+            }
+            .status-partial {
+                color: #B45309 !important;
+            }
+            .fix-label {
+                color: #01322B !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-dark-bg text-white min-h-screen flex flex-col">
 
-    <!-- Top Brand Navigation Bar -->
-    <header class="bg-surface-dark border-b border-white/15 px-6 py-4">
+    <!-- Top Brand Navigation Bar (Hidden on Print) -->
+    <header class="no-print bg-surface-dark border-b border-white/15 px-6 py-4">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
             <a href="index.html" class="flex flex-col">
                 <span class="text-xl font-bold tracking-wider brand-white">IMSSS</span>
@@ -162,12 +252,12 @@
 
     <div id="app" class="flex flex-col lg:flex-row flex-1">
 
-        <!-- Sidebar / Assessment Setup (Always Visible on Left/Top) -->
-        <div id="setup-sidebar" class="w-full lg:w-96 bg-surface-dark p-6 space-y-6 flex-shrink-0 border-b lg:border-b-0 lg:border-r border-white/15 shadow-2xl">
+        <!-- Sidebar / Assessment Setup (Hidden on Print) -->
+        <div id="setup-sidebar" class="no-print w-full lg:w-96 bg-surface-dark p-6 space-y-6 flex-shrink-0 border-b lg:border-b-0 lg:border-r border-white/15 shadow-2xl">
             <div>
                 <h1 class="text-2xl font-bold brand-white flex items-center">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2 text-white"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="M22 4L12 14.01l-3-3"></path></svg>
-                    <span class="brand-white">IMSSS</span> Assessor
+                    <span class="brand-white">IMSSS</span>&nbsp;Assessor
                 </h1>
                 <p class="text-xs text-gray-200 mt-1">Sense, Assess, and Fix &bull; Customer-Need-Based Readiness</p>
             </div>
@@ -253,7 +343,7 @@
         <!-- Main Content Area (Assessment or Report) -->
         <main id="main-content" class="flex-grow p-6 lg:p-10 overflow-y-auto">
             <!-- Initial State / Welcome Screen -->
-            <div id="welcome-screen" class="max-w-3xl mx-auto text-center py-14 lg:py-20">
+            <div id="welcome-screen" class="no-print max-w-3xl mx-auto text-center py-14 lg:py-20">
                 <span class="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider border border-white/40 text-white mb-4">Sense &bull; Assess &bull; Fix</span>
                 <h2 class="text-3xl sm:text-4xl font-extrabold brand-white mb-4">AI Compliance Readiness Tool</h2>
                 <p class="text-base sm:text-lg text-gray-100 mb-6">
@@ -271,7 +361,7 @@
             </div>
 
             <!-- Assessment Screen (Hidden initially) -->
-            <div id="assessment-screen" class="hidden max-w-4xl mx-auto">
+            <div id="assessment-screen" class="no-print hidden max-w-4xl mx-auto">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-3xl font-bold text-white">AI Compliance Assessment</h2>
                     <div class="flex items-center space-x-2">
@@ -312,7 +402,15 @@
 
             <!-- Report Screen (Hidden initially) -->
             <div id="report-screen" class="hidden max-w-4xl mx-auto">
-                <div class="bg-card-bg border border-white/20 p-8 rounded-xl shadow-2xl space-y-8">
+                <div id="report-card-container" class="bg-card-bg border border-white/20 p-8 rounded-xl shadow-2xl space-y-8">
+                    
+                    <!-- Print-Only Executive Letterhead -->
+                    <div class="print-only print-brand-header">
+                        <div class="text-lg font-bold brand-white">IMSSS &mdash; Independent Multiple Safety and Security Solutions</div>
+                        <div class="text-xs font-bold brand-white">Sense Assess and Fix Entrepreneur SMC PVT LTD</div>
+                        <div class="text-xs print-sub mt-1">Motto: Sense, Assess and Fix &bull; Website: imssspakistan.com &bull; Contact: 0334-8547778</div>
+                    </div>
+
                     <div class="text-center border-b border-white/15 pb-4">
                         <h2 class="text-3xl sm:text-4xl font-extrabold brand-white mb-2">AI Compliance Assessment Report</h2>
                         <p class="text-base sm:text-lg text-gray-200">Final Audit for: <span id="report-system-description" class="font-bold text-white italic"></span></p>
@@ -320,49 +418,56 @@
                     
                     <!-- Summary Card -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                        <div class="p-4 rounded-lg bg-surface-dark border border-white/20">
+                        <div class="summary-box p-4 rounded-lg bg-surface-dark border border-white/20">
                             <p class="text-sm uppercase text-gray-300">Calculated Risk Category</p>
                             <p id="report-risk-level" class="text-2xl font-bold mt-1" style="color:white;"></p>
                         </div>
-                        <div class="p-4 rounded-lg bg-surface-dark border border-white/20">
+                        <div class="summary-box p-4 rounded-lg bg-surface-dark border border-white/20">
                             <p class="text-sm uppercase text-gray-300">Overall Compliance Score</p>
                             <p id="report-compliance-score" class="text-2xl font-bold text-white mt-1">--%</p>
                         </div>
-                        <div class="p-4 rounded-lg bg-surface-dark border border-white/20">
+                        <div class="summary-box p-4 rounded-lg bg-surface-dark border border-white/20">
                             <p class="text-sm uppercase text-gray-300">AI Act Risk Level</p>
-                            <p id="report-ai-act-risk" class="text-2xl font-bold text-white mt-1">Loading...</p>
+                            <p id="report-ai-act-risk" class="text-xl font-bold text-white mt-1">Loading...</p>
                         </div>
                     </div>
 
                     <!-- Integrity Hash and Timestamp -->
-                    <div class="bg-surface-dark border border-white/15 p-4 rounded-lg text-sm space-y-1">
+                    <div class="hash-box bg-surface-dark border border-white/15 p-4 rounded-lg text-sm space-y-1">
                         <p class="text-gray-300">Audit Integrity Hash (SHA-256): <span id="report-integrity-hash" class="font-mono text-xs text-yellow-300 break-all"></span></p>
                         <p class="text-gray-300">Timestamp: <span id="report-timestamp" class="font-mono text-xs text-white"></span></p>
                         <p id="report-storage-note" class="text-xs text-gray-300"></p>
                     </div>
 
                     <!-- Domain Breakdown (Radar Chart) -->
-                    <div class="pt-4">
+                    <div class="chart-section pt-4">
                         <h3 class="text-2xl font-bold text-white mb-4 border-b border-white/15 pb-2">Compliance Domain Breakdown</h3>
                         <div class="flex justify-center">
-                            <canvas id="radar-chart" class="max-w-md max-h-96"></canvas>
+                            <div id="radar-chart-wrapper" class="w-full max-w-xl">
+                                <canvas id="radar-chart"></canvas>
+                            </div>
                         </div>
                     </div>
                     
                     <!-- Actionable Remediation Plan -->
-                    <div id="remediation-plan" class="pt-8">
+                    <div id="remediation-plan" class="pt-6">
                         <h3 class="text-2xl font-bold text-white mb-4 border-b border-white/15 pb-2 flex items-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                            Actionable Remediation Plan (<span id="remediation-count">0</span> items)
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2 flex-shrink-0"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            Actionable Remediation Plan (<span id="remediation-count">0</span>&nbsp;items)
                         </h3>
                         <div id="remediation-list" class="divide-y divide-white/15">
                             <p class="text-gray-300 italic" id="no-remediation-message">Congratulations! No critical remediation items found.</p>
                         </div>
                     </div>
 
-                    <!-- Footer Actions -->
-                    <div class="pt-8 flex flex-col sm:flex-row justify-center gap-4 border-t border-white/15">
-                        <button onclick="window.print()" class="flex items-center justify-center py-3 px-6 bg-white hover:bg-gray-200 text-[#01322B] font-bold rounded-lg transition duration-150 shadow-md">
+                    <!-- Print-Only Footer -->
+                    <div class="print-only text-center text-xs pt-4 border-t border-gray-300">
+                        Generated by <strong>IMSSS</strong> (<strong>Independent Multiple Safety and Security Solutions</strong>) &bull; <strong>Sense Assess and Fix Entrepreneur SMC PVT LTD</strong> &bull; imssspakistan.com &bull; 0334-8547778
+                    </div>
+
+                    <!-- Footer Actions (Hidden on Print) -->
+                    <div class="no-print pt-8 flex flex-col sm:flex-row justify-center gap-4 border-t border-white/15">
+                        <button onclick="downloadCleanPDF()" class="flex items-center justify-center py-3 px-6 bg-white hover:bg-gray-200 text-[#01322B] font-bold rounded-lg transition duration-150 shadow-md">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                             Download Basic PDF Report
                         </button>
@@ -377,7 +482,7 @@
             </div>
             
             <!-- Message Box for Custom Alerts/Confirmations (Hidden initially) -->
-            <div id="message-box" class="hidden fixed inset-0 bg-black/75 flex items-center justify-center z-50">
+            <div id="message-box" class="no-print hidden fixed inset-0 bg-black/75 flex items-center justify-center z-50">
                 <div class="bg-card-bg border border-white/25 p-6 rounded-lg shadow-2xl max-w-sm w-full space-y-4">
                     <h4 id="message-title" class="text-xl font-bold text-white">Notification</h4>
                     <p id="message-text" class="text-gray-200">Message content.</p>
@@ -392,7 +497,7 @@
         </main>
     </div>
 
-    <footer class="bg-[#01221D] border-t border-white/15 py-5 px-6 text-center">
+    <footer class="no-print bg-[#01221D] border-t border-white/15 py-5 px-6 text-center">
         <p class="text-sm font-bold brand-white">IMSSS &mdash; Independent Multiple Safety and Security Solutions &bull; Sense Assess and Fix Entrepreneur SMC PVT LTD</p>
         <p class="text-xs text-gray-200 mt-1">Motto: Sense, Assess and Fix &bull; Website: <a href="index.html" class="underline">imssspakistan.com</a> &bull; Contact: <a href="tel:03348547778" class="underline">0334-8547778</a></p>
     </footer>
@@ -405,6 +510,7 @@
         let systemDescription = {};
         let aiActRisk = "Minimal Risk (MR)";
         let selectedDomains = [];
+        let lastDomainPercentages = {};
         let chartInstance = null;
         
         window.userId = window.userId || 'local-session';
@@ -589,6 +695,7 @@
 
         const generateReport = async () => {
             const { overallComplianceScore, totalPossibleWeightedScore, totalWeightedScore, domainPercentages } = calculateMetrics();
+            lastDomainPercentages = domainPercentages;
 
             let calculatedRiskLevel = 'HIGH';
             let riskColor = 'text-high-risk';
@@ -635,7 +742,7 @@
             updateProgressBar();
             
             renderRemediationPlan();
-            renderRadarChart(domainPercentages);
+            renderRadarChart(domainPercentages, false);
 
             document.getElementById('report-screen').classList.remove('hidden');
             document.getElementById('report-screen').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -699,26 +806,37 @@
             }
 
             listEl.innerHTML = remediationItems.map((item, index) => {
-                const riskColor = item.score === 0 ? 'text-high-risk' : 'text-moderate-risk';
+                const riskClass = item.score === 0 ? 'text-high-risk status-fail' : 'text-moderate-risk status-partial';
                 const statusText = item.score === 0 ? 'FAIL (0)' : 'PARTIAL (0.5)';
                 const strokeColor = item.score === 0 ? '#ef4444' : '#f59e0b';
 
                 return `
                     <div class="remediation-item">
-                        <div class="w-1/12 text-center pt-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <div class="w-10 flex-shrink-0 text-center pt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mx-auto"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                         </div>
-                        <div class="w-11/12">
+                        <div class="flex-1">
                             <p class="text-sm font-bold text-white mb-1">${index + 1}. ${item.question}</p>
-                            <p class="text-xs ${riskColor} font-bold">Status: ${statusText}</p>
-                            <p class="text-xs text-gray-200 mt-1"><span class="font-bold text-yellow-300">FIX ACTION:</span> ${item.actionRequired}</p>
+                            <p class="text-xs ${riskClass} font-bold">Status: ${statusText}</p>
+                            <p class="text-xs text-gray-200 mt-1"><span class="fix-label font-bold text-yellow-300">FIX ACTION:</span> ${item.actionRequired}</p>
                         </div>
                     </div>
                 `;
             }).join('');
         };
 
-        const renderRadarChart = (domainPercentages) => {
+        const formatRadarLabel = (label) => {
+            const labelMap = {
+                'Data Quality and Governance': ['Data Quality &', 'Governance'],
+                'Model Transparency and Explainability': ['Model Transparency', '& Explainability'],
+                'Bias and Fairness Assessment': ['Bias & Fairness', 'Assessment'],
+                'Robustness and Security': ['Robustness &', 'Security'],
+                'Model Governance and Oversight': ['Model Governance', '& Oversight']
+            };
+            return labelMap[label] || label;
+        };
+
+        const renderRadarChart = (domainPercentages, forPrint = false) => {
             if (typeof Chart === 'undefined') {
                 return;
             }
@@ -727,7 +845,8 @@
                 chartInstance.destroy();
             }
 
-            const labels = Object.keys(domainPercentages);
+            const rawLabels = Object.keys(domainPercentages);
+            const labels = rawLabels.map(formatRadarLabel);
             const dataValues = Object.values(domainPercentages).map(val => parseFloat(val.toFixed(1)));
             
             const canvasEl = document.getElementById('radar-chart');
@@ -740,6 +859,13 @@
                 Chart.register(ChartDataLabels);
             }
 
+            const primaryStroke = forPrint ? '#01322B' : '#ffffff';
+            const fillTint = forPrint ? 'rgba(1, 50, 43, 0.22)' : 'rgba(255, 255, 255, 0.25)';
+            const gridStroke = forPrint ? 'rgba(15, 23, 42, 0.25)' : 'rgba(255, 255, 255, 0.22)';
+            const labelColor = forPrint ? '#01322B' : '#ffffff';
+            const tickBackdrop = forPrint ? '#ffffff' : '#014037';
+            const tickColor = forPrint ? '#334155' : '#e5e7eb';
+
             chartInstance = new Chart(ctx, {
                 type: 'radar',
                 data: {
@@ -747,29 +873,33 @@
                     datasets: [{
                         label: 'Compliance Score (%)',
                         data: dataValues,
-                        backgroundColor: 'rgba(255, 255, 255, 0.25)',
-                        borderColor: '#ffffff',
-                        pointBackgroundColor: '#ffffff',
-                        pointBorderColor: '#01322B',
+                        backgroundColor: fillTint,
+                        borderColor: primaryStroke,
+                        pointBackgroundColor: primaryStroke,
+                        pointBorderColor: forPrint ? '#ffffff' : '#01322B',
                         pointHoverBackgroundColor: '#01322B',
                         pointHoverBorderColor: '#ffffff',
                         borderWidth: 2
                     }]
                 },
                 options: {
+                    animation: false,
                     responsive: true,
                     maintainAspectRatio: true,
+                    layout: {
+                        padding: 16
+                    },
                     scales: {
                         r: {
-                            angleLines: { color: 'rgba(255, 255, 255, 0.22)' },
-                            grid: { color: 'rgba(255, 255, 255, 0.22)' },
-                            pointLabels: { color: '#ffffff', font: { family: 'Arial', size: 12, weight: 'bold' } },
+                            angleLines: { color: gridStroke },
+                            grid: { color: gridStroke },
+                            pointLabels: { color: labelColor, font: { family: 'Arial', size: 12, weight: 'bold' } },
                             suggestedMin: 0,
                             suggestedMax: 100,
                             ticks: {
                                 display: true,
-                                color: '#e5e7eb',
-                                backdropColor: '#014037',
+                                color: tickColor,
+                                backdropColor: tickBackdrop,
                                 beginAtZero: true,
                                 stepSize: 25,
                                 callback: function(value) { return value + "%"; }
@@ -786,8 +916,8 @@
                             }
                         },
                         datalabels: {
-                            color: '#ffffff',
-                            font: { family: 'Arial', weight: 'bold', size: 10 },
+                            color: labelColor,
+                            font: { family: 'Arial', weight: 'bold', size: 11 },
                             formatter: (value) => `${value.toFixed(0)}%`,
                             display: true,
                             anchor: 'end',
@@ -797,6 +927,44 @@
                     }
                 }
             });
+        };
+
+        // Render a crisp print-ready radar chart snapshot before opening Print/PDF dialog
+        window.downloadCleanPDF = () => {
+            const wrapper = document.getElementById('radar-chart-wrapper');
+            const canvas = document.getElementById('radar-chart');
+            if (!wrapper || !canvas || Object.keys(lastDomainPercentages).length === 0) {
+                window.print();
+                return;
+            }
+
+            renderRadarChart(lastDomainPercentages, true);
+
+            setTimeout(() => {
+                const imgData = canvas.toDataURL('image/png');
+                const printImg = document.createElement('img');
+                printImg.src = imgData;
+                printImg.alt = 'Compliance Domain Breakdown Radar Chart';
+                printImg.style.maxWidth = '420px';
+                printImg.style.width = '100%';
+                printImg.style.margin = '0 auto';
+                printImg.style.display = 'block';
+
+                canvas.style.display = 'none';
+                wrapper.appendChild(printImg);
+
+                const restoreScreenView = () => {
+                    if (printImg.parentNode) {
+                        printImg.parentNode.removeChild(printImg);
+                    }
+                    canvas.style.display = 'block';
+                    renderRadarChart(lastDomainPercentages, false);
+                    window.removeEventListener('afterprint', restoreScreenView);
+                };
+
+                window.addEventListener('afterprint', restoreScreenView);
+                window.print();
+            }, 120);
         };
     </script>
 </body>
