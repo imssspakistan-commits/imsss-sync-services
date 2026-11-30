@@ -522,15 +522,15 @@
                         <button onclick="document.getElementById('consultation-modal').classList.add('hidden')" class="text-gray-300 hover:text-white font-bold text-lg">&times;</button>
                     </div>
                     <p class="text-xs text-gray-200">
-                        Copy this pre-formatted audit brief or open your email client to request a formal B2B governance and remediation proposal from <strong class="brand-white">IMSSS</strong> (<strong class="brand-white">Independent Multiple Safety and Security Solutions</strong>) / <strong class="brand-white">Sense Assess and Fix Entrepreneur SMC PVT LTD</strong>.
+                        Click <strong>Open in Gmail</strong> to launch a pre-filled draft in Gmail Web, or click <strong>Copy Audit Brief</strong> and paste (<kbd class="px-1 py-0.5 bg-surface-dark rounded">Ctrl + V</kbd>) into any email or message app for <strong class="brand-white">IMSSS</strong> (<strong class="brand-white">Independent Multiple Safety and Security Solutions</strong>) / <strong class="brand-white">Sense Assess and Fix Entrepreneur SMC PVT LTD</strong>.
                     </p>
                     <textarea id="consultation-brief-text" rows="8" readonly class="w-full p-3 bg-surface-dark text-white font-mono text-xs rounded-lg border border-white/25 focus:outline-none"></textarea>
                     <div class="flex flex-wrap justify-end gap-3 pt-2">
                         <button onclick="copyConsultationBrief()" id="copy-brief-btn" class="py-2.5 px-4 border border-white text-white hover:bg-white/10 font-bold rounded-lg text-sm">
                             Copy Audit Brief
                         </button>
-                        <a id="mailto-proposal-link" href="#" class="py-2.5 px-4 bg-white hover:bg-gray-200 text-[#01322B] font-bold rounded-lg text-sm">
-                            Send via Email
+                        <a id="gmail-proposal-link" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 bg-white hover:bg-gray-200 text-[#01322B] font-bold rounded-lg text-sm">
+                            Open in Gmail
                         </a>
                         <a href="tel:03348547778" class="py-2.5 px-4 bg-yellow-300 hover:bg-yellow-400 text-[#01322B] font-bold rounded-lg text-sm">
                             Call 0334-8547778
@@ -1110,7 +1110,7 @@
 
             const subject = encodeURIComponent(`IMSSS AI Compliance Fix Proposal Request (${lastReportSummary.riskLevel || 'Audit'})`);
             const body = encodeURIComponent(brief);
-            document.getElementById('mailto-proposal-link').href = `mailto:imssspakistan@gmail.com?subject=${subject}&body=${body}`;
+            document.getElementById('gmail-proposal-link').href = `https://mail.google.com/mail/?view=cm&fs=1&to=imssspakistan@gmail.com&su=${subject}&body=${body}`;
 
             document.getElementById('consultation-modal').classList.remove('hidden');
         };
