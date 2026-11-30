@@ -616,7 +616,7 @@
             const activeUserId = window.userId || 'local-session';
             const activeAppId = window.appId || 'imsss-assessor';
 
-            // 1. Always render the report UI first so 11/11 never gets stuck on network/Firebase
+            // 1. Render the report UI first so 11/11 never gets stuck on network/Firebase
             document.getElementById('assessment-screen').classList.add('hidden');
             document.getElementById('welcome-screen').classList.add('hidden');
             document.getElementById('report-system-description').textContent = window.combinedDescription || 'AI System Assessment';
@@ -683,26 +683,30 @@
 
         const renderRemediationPlan = () => {
             const listEl = document.getElementById('remediation-list');
-            listEl.innerHTML = '';
-            document.getElementById('no-remediation-message').classList.add('hidden');
-
-            const remediationItems = assessmentResults.filter(r => r.score < 1);
-            
-            document.getElementById('remediation-count').textContent = remediationItems.length;
-
-            if (remediationItems.length === 0) {
-                document.getElementById('no-remediation-message').classList.remove('hidden');
+            if (!listEl) {
                 return;
             }
 
-            remediationItems.forEach((item, index) => {
+            const remediationItems = assessmentResults.filter(r => r.score < 1);
+            const countEl = document.getElementById('remediation-count');
+            if (countEl) {
+                countEl.textContent = remediationItems.length;
+            }
+
+            if (remediationItems.length === 0) {
+                listEl.innerHTML = `<p class="text-gray-300 italic" id="no-remediation-message">Congratulations! No critical remediation items found.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = remediationItems.map((item, index) => {
                 const riskColor = item.score === 0 ? 'text-high-risk' : 'text-moderate-risk';
                 const statusText = item.score === 0 ? 'FAIL (0)' : 'PARTIAL (0.5)';
+                const strokeColor = item.score === 0 ? '#ef4444' : '#f59e0b';
 
-                listEl.innerHTML += `
+                return `
                     <div class="remediation-item">
                         <div class="w-1/12 text-center pt-1">
-                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${item.score === 0 ? '#ef4444' : '#f59e0b'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                         </div>
                         <div class="w-11/12">
                             <p class="text-sm font-bold text-white mb-1">${index + 1}. ${item.question}</p>
@@ -711,7 +715,7 @@
                         </div>
                     </div>
                 `;
-            });
+            }).join('');
         };
 
         const renderRadarChart = (domainPercentages) => {
