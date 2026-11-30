@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="IMSSS - Independent Multiple Safety and Security Solutions & Sense Assess and Fix Entrepreneur SMC PVT LTD. Sense, Assess, and Fix: Customer-need-based safety, security, risk mitigation, and AI compliance readiness solutions.">
-    <title>IMSSS | Independent Multiple Safety and Security Solutions</title>
+    <meta name="description" content="IMSSS Assessor - AI Compliance Readiness Tool by Independent Multiple Safety and Security Solutions & Sense Assess and Fix Entrepreneur SMC PVT LTD.">
+    <title>IMSSS Assessor | Independent Multiple Safety and Security Solutions</title>
     <style>
         * {
             box-sizing: border-box;
@@ -12,18 +12,16 @@
             padding: 0;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
             font-family: Arial, Helvetica, sans-serif;
             background-color: #01322B; /* Dark Ocean Green */
             color: #FFFFFF;
             line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Enforce pure white for brand names and key headings */
         .brand-white {
             color: #FFFFFF !important;
         }
@@ -33,19 +31,16 @@
             text-decoration: none;
         }
 
-        /* Navigation */
+        /* Top Header */
         header {
             background-color: #012621;
             border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            padding: 16px 24px;
         }
 
-        .nav-container {
-            max-width: 1140px;
+        .header-inner {
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 18px 24px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -53,598 +48,399 @@
             gap: 16px;
         }
 
-        .logo-group {
+        .brand-lockup {
             display: flex;
             flex-direction: column;
         }
 
-        .logo-acronym {
-            font-size: 28px;
+        .brand-acronym {
+            font-size: 24px;
             font-weight: bold;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             color: #FFFFFF;
         }
 
-        .logo-full {
-            font-size: 13px;
+        .brand-sub {
+            font-size: 12px;
             font-weight: bold;
             color: #FFFFFF;
-            letter-spacing: 0.4px;
         }
 
-        nav ul {
-            list-style: none;
+        .header-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 18px;
             align-items: center;
+            gap: 14px;
         }
 
-        nav a {
-            font-size: 15px;
+        .header-link {
+            font-size: 14px;
             font-weight: bold;
             color: #FFFFFF;
-            padding: 6px 4px;
-            border-bottom: 2px solid transparent;
-            transition: border-color 0.2s ease;
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 4px;
         }
 
-        nav a:hover {
-            border-bottom: 2px solid #FFFFFF;
+        .header-link:hover {
+            background-color: rgba(255, 255, 255, 0.12);
         }
 
-        .nav-app-btn {
+        .header-cta {
             background-color: #FFFFFF;
             color: #01322B !important;
+            font-size: 14px;
+            font-weight: bold;
             padding: 8px 14px;
             border-radius: 4px;
-            border-bottom: none !important;
         }
 
-        .nav-app-btn:hover {
+        .header-cta:hover {
             background-color: #E2F1EE;
         }
 
-        /* Shared Section Layout */
-        section {
-            padding: 64px 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        .container {
-            max-width: 1140px;
+        /* Main Workspace Layout */
+        .workspace {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            max-width: 1280px;
+            width: 100%;
             margin: 0 auto;
         }
 
-        .section-header {
-            margin-bottom: 36px;
+        /* Left Sidebar: Context Intake */
+        .sidebar {
+            background-color: #012B25;
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 24px;
         }
 
-        .section-header h2 {
-            font-size: 30px;
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 13px;
+            color: #CFE6E2;
+            margin-bottom: 20px;
+        }
+
+        .section-label {
+            font-size: 15px;
+            font-weight: bold;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .field-group {
+            margin-bottom: 16px;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .field-group textarea,
+        .field-group input {
+            width: 100%;
+            background-color: #014037;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+        }
+
+        .field-group textarea::placeholder,
+        .field-group input::placeholder {
+            color: #B8DDD7;
+        }
+
+        .field-group textarea:focus,
+        .field-group input:focus {
+            outline: 2px solid #FFFFFF;
+            border-color: #FFFFFF;
+        }
+
+        .btn-run {
+            width: 100%;
+            background-color: #FFFFFF;
+            color: #01322B;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-run:hover {
+            background-color: #E2F1EE;
+        }
+
+        /* Right Main Canvas */
+        .main-panel {
+            padding: 36px 32px;
+        }
+
+        .tool-header {
+            margin-bottom: 24px;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 4px 10px;
+            margin-bottom: 12px;
+        }
+
+        .tool-header h1 {
+            font-size: 32px;
             font-weight: bold;
             color: #FFFFFF;
             margin-bottom: 10px;
         }
 
-        .section-header p {
+        .tool-header p {
             font-size: 16px;
             color: #E2F1EE;
-            max-width: 820px;
+            max-width: 760px;
         }
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(180deg, #012B25 0%, #01322B 100%);
-            padding: 80px 24px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            padding: 6px 14px;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            color: #FFFFFF;
-        }
-
-        .hero h1 {
-            font-size: 40px;
-            font-weight: bold;
-            line-height: 1.25;
-            margin-bottom: 16px;
-            color: #FFFFFF;
-        }
-
-        .hero-motto {
-            font-size: 22px;
-            font-weight: bold;
-            color: #FFFFFF;
-            margin-bottom: 18px;
-        }
-
-        .hero p {
-            font-size: 17px;
-            color: #E8F5F3;
-            max-width: 840px;
-            margin-bottom: 30px;
-        }
-
-        .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .btn-primary {
-            background-color: #FFFFFF;
-            color: #01322B;
-            font-weight: bold;
-            font-size: 15px;
-            padding: 14px 26px;
+        .notice-box {
+            background-color: #014037;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-left: 4px solid #FFFFFF;
             border-radius: 4px;
-            display: inline-block;
-        }
-
-        .btn-primary:hover {
-            background-color: #E2F1EE;
-        }
-
-        .btn-secondary {
-            background-color: transparent;
+            padding: 16px 18px;
+            font-size: 14px;
             color: #FFFFFF;
-            font-weight: bold;
-            font-size: 15px;
-            padding: 14px 26px;
-            border: 2px solid #FFFFFF;
-            border-radius: 4px;
-            display: inline-block;
+            margin-bottom: 24px;
         }
 
-        .btn-secondary:hover {
-            background-color: rgba(255, 255, 255, 0.12);
-        }
-
-        /* Grid & Cards */
-        .saf-grid {
+        .saf-summary-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
         }
 
-        .solutions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
+        .saf-card {
             background-color: #014037;
             border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 6px;
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            padding: 20px;
         }
 
-        .step-tag {
-            font-size: 12px;
+        .saf-card h2 {
+            font-size: 18px;
             font-weight: bold;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: #B8DDD7;
+            color: #FFFFFF;
             margin-bottom: 8px;
-            display: block;
         }
 
-        .card h3 {
-            font-size: 21px;
+        .saf-card p {
+            font-size: 14px;
+            color: #E8F5F3;
+        }
+
+        .report-box {
+            display: none;
+            background-color: #012621;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .report-box h2 {
+            font-size: 22px;
             font-weight: bold;
             color: #FFFFFF;
             margin-bottom: 12px;
         }
 
-        .card p {
-            font-size: 15px;
-            color: #E8F5F3;
-            margin-bottom: 14px;
-        }
-
-        .outcome-box {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 14px;
-            color: #FFFFFF;
-        }
-
-        .saf-mini-list {
-            list-style: none;
-            margin-top: 8px;
-            margin-bottom: 16px;
-        }
-
-        .saf-mini-list li {
+        .report-item {
+            margin-bottom: 12px;
             font-size: 14px;
             color: #E8F5F3;
-            margin-bottom: 10px;
-            padding-left: 14px;
-            border-left: 3px solid #FFFFFF;
         }
 
-        .saf-mini-list li strong {
-            color: #FFFFFF;
-        }
-
-        /* AI Risk Assessor Highlight Banner */
-        .tool-banner {
-            background-color: #012621;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            border-radius: 6px;
-            padding: 32px;
-            margin-top: 32px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .tool-banner-text {
-            max-width: 720px;
-        }
-
-        .tool-banner-text h3 {
-            font-size: 24px;
-            font-weight: bold;
-            color: #FFFFFF;
-            margin-bottom: 10px;
-        }
-
-        .tool-banner-text p {
-            font-size: 15px;
-            color: #E8F5F3;
-        }
-
-        /* Contact & Engagement Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 28px;
-            align-items: stretch;
-        }
-
-        .contact-item {
-            margin-bottom: 18px;
-        }
-
-        .contact-label {
-            font-size: 13px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: #B8DDD7;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .contact-value {
-            font-size: 18px;
-            font-weight: bold;
+        .report-item strong {
             color: #FFFFFF;
         }
 
         /* Footer */
         footer {
             background-color: #01221D;
-            padding: 36px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 24px;
             text-align: center;
         }
 
         footer .footer-brand {
-            font-size: 18px;
+            font-size: 15px;
             font-weight: bold;
             color: #FFFFFF;
-            margin-bottom: 8px;
-        }
-
-        footer p {
-            font-size: 14px;
-            color: #CFE6E2;
             margin-bottom: 6px;
         }
 
-        @media (max-width: 680px) {
-            .hero h1 {
-                font-size: 30px;
+        footer p {
+            font-size: 13px;
+            color: #CFE6E2;
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
             }
-            .hero-motto {
-                font-size: 19px;
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.16);
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header & Navigation -->
     <header>
-        <div class="nav-container">
-            <a href="#top" class="logo-group">
-                <span class="logo-acronym brand-white">IMSSS</span>
-                <span class="logo-full brand-white">Independent Multiple Safety and Security Solutions</span>
+        <div class="header-inner">
+            <a href="index.html" class="brand-lockup">
+                <span class="brand-acronym brand-white">IMSSS Assessor</span>
+                <span class="brand-sub brand-white">Independent Multiple Safety and Security Solutions</span>
             </a>
-            <nav aria-label="Primary Navigation">
-                <ul>
-                    <li><a href="#methodology">Sense, Assess &amp; Fix</a></li>
-                    <li><a href="#solutions">Solutions</a></li>
-                    <li><a href="#engagement">Engagement</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="app.html" class="nav-app-btn">Launch AI Risk Assessor</a></li>
-                </ul>
-            </nav>
+            <div class="header-actions">
+                <a href="index.html" class="header-link">Back to Homepage</a>
+                <a href="tel:03348547778" class="header-cta">Call 0334-8547778</a>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Section: Sense, Assess, and Fix -->
-    <section id="top" class="hero">
-        <div class="container">
-            <span class="hero-badge">Sense &bull; Assess &bull; Fix</span>
-            <h1 class="brand-white">IMSSS &mdash; Independent Multiple Safety and Security Solutions</h1>
-            <p class="hero-motto">Motto: &ldquo;Sense, Assess and Fix&rdquo;</p>
-            <p>
-                We identify physical, operational, and digital governance vulnerabilities early, evaluate real-world safety and security exposure with technical precision, and engineer practical, customer-need-based solutions that protect people, assets, and continuity.
-            </p>
-            <div class="cta-group">
-                <a href="tel:03348547778" class="btn-primary">Call Now: 0334-8547778</a>
-                <a href="app.html" class="btn-secondary">Open AI Risk Assessor Tool</a>
-                <a href="#methodology" class="btn-secondary">Explore Sense, Assess &amp; Fix</a>
-            </div>
-        </div>
-    </section>
+    <div class="workspace">
+        <aside class="sidebar">
+            <div class="sidebar-title">New Assessment</div>
+            <p class="sidebar-subtitle">Motto: &ldquo;Sense, Assess and Fix&rdquo;</p>
 
-    <!-- Core Framework Section -->
-    <section id="methodology">
-        <div class="container">
-            <div class="section-header">
-                <h2>Our Core Methodology: Sense, Assess, and Fix</h2>
+            <div class="section-label">AI System Context (5 Key Questions)</div>
+
+            <form id="assessorForm">
+                <div class="field-group">
+                    <label for="q1">1. Purpose: What does the AI system do?</label>
+                    <textarea id="q1" rows="2" placeholder="e.g., NLP model for credit scoring or risk screening." required></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label for="q2">2. Deployment: Where is it used?</label>
+                    <input type="text" id="q2" placeholder="e.g., Production environment, Internal operations" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="q3">3. Impact: Who or what does it affect?</label>
+                    <input type="text" id="q3" placeholder="e.g., Customers, Enterprise workflows, Safety" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="q4">4. Key Data: What kind of data does it process?</label>
+                    <input type="text" id="q4" placeholder="e.g., PII, Operational logs, Sensor data" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="q5">5. Provider Legal Location: Where is the provider based?</label>
+                    <input type="text" id="q5" placeholder="e.g., Pakistan, EU, United States, Multi-region" required>
+                </div>
+
+                <button type="submit" class="btn-run">Generate Sense, Assess &amp; Fix Summary</button>
+            </form>
+        </aside>
+
+        <main class="main-panel">
+            <div class="tool-header">
+                <span class="tool-badge">Sense &bull; Assess &bull; Fix</span>
+                <h1 class="brand-white">AI Compliance Readiness Tool</h1>
                 <p>
-                    Every advisory service and diagnostic tool delivered by <strong class="brand-white">IMSSS</strong> (<strong class="brand-white">Independent Multiple Safety and Security Solutions</strong>) and <strong class="brand-white">Sense Assess and Fix Entrepreneur SMC PVT LTD</strong> follows three disciplined stages resulting in a tailored, customer-need-based solution.
+                    Start a new assessment using the form on the left to evaluate your AI system&rsquo;s compliance maturity and generate a customer-need-based action plan from <strong class="brand-white">IMSSS</strong> (<strong class="brand-white">Independent Multiple Safety and Security Solutions</strong>) and <strong class="brand-white">Sense Assess and Fix Entrepreneur SMC PVT LTD</strong>.
                 </p>
             </div>
-            <div class="saf-grid">
-                <div class="card">
-                    <div>
-                        <span class="step-tag">Stage 01</span>
-                        <h3>1. Sense</h3>
-                        <p>
-                            We detect early warning indicators, hidden physical and operational hazards, infrastructure weaknesses, and AI/regulatory compliance gaps across your enterprise before incidents occur.
-                        </p>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Customer-Need Result:</strong> Clear visibility into immediate and emerging threats tailored to your site and systems.
-                    </div>
-                </div>
-                <div class="card">
-                    <div>
-                        <span class="step-tag">Stage 02</span>
-                        <h3>2. Assess</h3>
-                        <p>
-                            We conduct structured, independent risk assessments, root-cause diagnostics, and severity prioritization to measure impact on life safety, critical assets, AI governance, and continuity.
-                        </p>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Customer-Need Result:</strong> Evidence-based risk priorities aligned with your operational budget and regulatory obligations.
-                    </div>
-                </div>
-                <div class="card">
-                    <div>
-                        <span class="step-tag">Stage 03</span>
-                        <h3>3. Fix</h3>
-                        <p>
-                            We design and implement actionable engineering controls, emergency preparedness protocols, security architectures, and compliance readiness roadmaps built around your exact operational needs.
-                        </p>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Customer-Need Result:</strong> Verified, practical remediation that permanently reduces risk exposure.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Customer-Need-Based Solutions Section -->
-    <section id="solutions">
-        <div class="container">
-            <div class="section-header">
-                <h2>Customer-Need-Based Safety, Security &amp; Governance Solutions</h2>
-                <p>
-                    Each practice area applies our <strong class="brand-white">Sense, Assess, and Fix</strong> methodology to deliver measurable protection across physical infrastructure, enterprise operations, and AI compliance.
-                </p>
+            <div class="notice-box">
+                Please answer all <strong>5 context questions</strong> precisely in the panel on the left&mdash;including the provider&rsquo;s legal location&mdash;to tailor the readiness results to your operational needs.
             </div>
-            <div class="solutions-grid">
-                <div class="card">
-                    <div>
-                        <h3>Fire &amp; Life Safety Risk Management</h3>
-                        <ul class="saf-mini-list">
-                            <li><strong>Sense:</strong> On-site inspection of utility ducts, electrical loads, fire detection systems, and evacuation routes.</li>
-                            <li><strong>Assess:</strong> Fire hazard evaluation, incident root-cause investigation, and life-safety compliance gap analysis.</li>
-                            <li><strong>Fix:</strong> Phased fire safety revival plans, firefighting readiness, and live staff evacuation drills tailored to your facility.</li>
-                        </ul>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Deliverable:</strong> Facility-specific fire protection and life-safety recovery plan.
-                    </div>
+
+            <div class="saf-summary-grid">
+                <div class="saf-card">
+                    <h2>1. Sense</h2>
+                    <p>Identify system purpose, deployment scope, data sensitivity, and jurisdictional exposure across your AI workflow.</p>
                 </div>
-                <div class="card">
-                    <div>
-                        <h3>Physical &amp; Enterprise Security Consulting</h3>
-                        <ul class="saf-mini-list">
-                            <li><strong>Sense:</strong> Perimeter, access-control, surveillance, and operational security vulnerability sweeps.</li>
-                            <li><strong>Assess:</strong> Threat modeling, asset criticality scoring, and guard/procedural effectiveness audits.</li>
-                            <li><strong>Fix:</strong> Integrated security protocols, layered physical controls, and incident-response SOPs built for your site.</li>
-                        </ul>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Deliverable:</strong> Layered security architecture aligned with operational risks.
-                    </div>
+                <div class="saf-card">
+                    <h2>2. Assess</h2>
+                    <p>Evaluate risk severity, human oversight gaps, and alignment with governance and compliance expectations.</p>
                 </div>
-                <div class="card">
-                    <div>
-                        <h3>Industrial &amp; Infrastructure Risk Revival</h3>
-                        <ul class="saf-mini-list">
-                            <li><strong>Sense:</strong> Identification of critical utility bottlenecks, maintenance failures, and operational disruption triggers.</li>
-                            <li><strong>Assess:</strong> Business continuity impact analysis and phased technical feasibility evaluation.</li>
-                            <li><strong>Fix:</strong> Custom mitigation roadmaps and resilient operational standards designed around your exact operational needs.</li>
-                        </ul>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Deliverable:</strong> Practical operational continuity and technical revival roadmap.
-                    </div>
-                </div>
-                <div class="card">
-                    <div>
-                        <h3>AI Synchronization &amp; Compliance Readiness</h3>
-                        <ul class="saf-mini-list">
-                            <li><strong>Sense:</strong> Inventory of AI systems, automated decision workflows, and governance exposure points.</li>
-                            <li><strong>Assess:</strong> Readiness benchmarking against EU AI Act and ISO 42001 risk classifications.</li>
-                            <li><strong>Fix:</strong> Structured governance controls, risk documentation, and compliance alignment tailored to your organization.</li>
-                        </ul>
-                    </div>
-                    <div class="outcome-box">
-                        <a href="app.html" style="text-decoration: underline;"><strong>Launch AI Risk Assessor &rarr;</strong></a>
-                    </div>
+                <div class="saf-card">
+                    <h2>3. Fix</h2>
+                    <p>Produce a practical, customer-need-based remediation checklist and engagement path for your team.</p>
                 </div>
             </div>
 
-            <!-- Interactive Tool Integration Banner -->
-            <div class="tool-banner">
-                <div class="tool-banner-text">
-                    <span class="step-tag">Interactive Diagnostic Tool</span>
-                    <h3><span class="brand-white">IMSSS</span> AI Risk Assessor (EU AI Act &amp; ISO 42001)</h3>
-                    <p>
-                        Use our built-in assessment workspace to <strong>Sense</strong> AI deployment risks, <strong>Assess</strong> regulatory readiness against EU AI Act and ISO 42001 standards, and generate a structured <strong>Fix</strong> action plan.
-                    </p>
-                </div>
-                <div>
-                    <a href="app.html" class="btn-primary">Launch AI Risk Assessor</a>
-                </div>
+            <div id="reportBox" class="report-box" aria-live="polite">
+                <h2>Tailored Sense, Assess &amp; Fix Readiness Brief</h2>
+                <div id="reportContent"></div>
             </div>
-        </div>
-    </section>
+        </main>
+    </div>
 
-    <!-- Corporate Engagement Section -->
-    <section id="engagement">
-        <div class="container">
-            <div class="section-header">
-                <h2>Structured Corporate Engagement</h2>
-                <p>
-                    <strong class="brand-white">IMSSS</strong> (<strong class="brand-white">Independent Multiple Safety and Security Solutions</strong>) and <strong class="brand-white">Sense Assess and Fix Entrepreneur SMC PVT LTD</strong> partner with organizations strictly as an independent corporate consultancy and service provider.
-                </p>
-            </div>
-            <div class="saf-grid">
-                <div class="card">
-                    <div>
-                        <span class="step-tag">Step 1 &bull; Sense</span>
-                        <h3>Confidential Scoping</h3>
-                        <p>
-                            We review your operational context under mutual Non-Disclosure Agreements (NDAs) to identify immediate safety, security, or incident-recovery priorities.
-                        </p>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Customer-Need Result:</strong> Protected, confidential discovery focused on your specific challenges.
-                    </div>
-                </div>
-                <div class="card">
-                    <div>
-                        <span class="step-tag">Step 2 &bull; Assess</span>
-                        <h3>Diagnostic Proposal &amp; SLA</h3>
-                        <p>
-                            We define clear technical deliverables, timelines, and measurable benchmarks within a formal Service Level Agreement (SLA).
-                        </p>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Customer-Need Result:</strong> Transparent scope and accountable consultancy milestones.
-                    </div>
-                </div>
-                <div class="card">
-                    <div>
-                        <span class="step-tag">Step 3 &bull; Fix</span>
-                        <h3>Execution &amp; Handover</h3>
-                        <p>
-                            We execute on-site audits, remediation plans, and team training to leave your organization safer, compliant, and self-reliant.
-                        </p>
-                    </div>
-                    <div class="outcome-box">
-                        <strong>Customer-Need Result:</strong> Sustainable risk reduction tailored to your organization.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="container">
-            <div class="section-header">
-                <h2>Connect With <span class="brand-white">IMSSS</span></h2>
-                <p>
-                    Ready to sense vulnerabilities, assess your exposure, and fix critical safety, security, and governance gaps? Contact <strong class="brand-white">Independent Multiple Safety and Security Solutions</strong> and <strong class="brand-white">Sense Assess and Fix Entrepreneur SMC PVT LTD</strong> directly.
-                </p>
-            </div>
-            <div class="contact-grid">
-                <div class="card">
-                    <div>
-                        <div class="contact-item">
-                            <span class="contact-label">Organization</span>
-                            <span class="contact-value brand-white">IMSSS &mdash; Independent Multiple Safety and Security Solutions</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Corporate Entity</span>
-                            <span class="contact-value brand-white">Sense Assess and Fix Entrepreneur SMC PVT LTD</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Motto</span>
-                            <span class="contact-value">Sense, Assess and Fix</span>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Direct Phone</span>
-                            <a href="tel:03348547778" class="contact-value">0334-8547778</a>
-                        </div>
-                        <div class="contact-item">
-                            <span class="contact-label">Official Website</span>
-                            <a href="https://imssspakistan.com" class="contact-value">imssspakistan.com</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div>
-                        <span class="step-tag">Customer-Need-Based Consultation</span>
-                        <h3>Start Your Assessment</h3>
-                        <p>
-                            Call <strong class="brand-white">0334-8547778</strong> to schedule an initial safety, security, or risk-mitigation consultation, or open our interactive AI Risk Assessor tool directly.
-                        </p>
-                    </div>
-                    <div class="cta-group" style="margin-top: 20px;">
-                        <a href="tel:03348547778" class="btn-primary">Call 0334-8547778</a>
-                        <a href="app.html" class="btn-secondary">Open AI Risk Assessor</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
-        <div class="container">
-            <div class="footer-brand brand-white">IMSSS &mdash; Independent Multiple Safety and Security Solutions &bull; Sense Assess and Fix Entrepreneur SMC PVT LTD</div>
-            <p>Motto: Sense, Assess and Fix &bull; Customer-Need-Based Safety, Security &amp; Governance Solutions</p>
-            <p>Website: <a href="https://imssspakistan.com">imssspakistan.com</a> &bull; Contact: <a href="tel:03348547778">0334-8547778</a></p>
-        </div>
+        <div class="footer-brand brand-white">IMSSS &mdash; Independent Multiple Safety and Security Solutions &bull; Sense Assess and Fix Entrepreneur SMC PVT LTD</div>
+        <p>Motto: Sense, Assess and Fix &bull; Website: <a href="https://imssspakistan.com">imssspakistan.com</a> &bull; Contact: <a href="tel:03348547778">0334-8547778</a></p>
     </footer>
 
+    <script>
+        document.getElementById("assessorForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const purpose = document.getElementById("q1").value.trim();
+            const deployment = document.getElementById("q2").value.trim();
+            const impact = document.getElementById("q3").value.trim();
+            const data = document.getElementById("q4").value.trim();
+            const location = document.getElementById("q5").value.trim();
+
+            const reportBox = document.getElementById("reportBox");
+            const reportContent = document.getElementById("reportContent");
+
+            reportContent.innerHTML = `
+                <div class="report-item"><strong>Sense (Context Captured):</strong> System purpose is <em>${escapeHtml(purpose)}</em>, deployed in <em>${escapeHtml(deployment)}</em>, impacting <em>${escapeHtml(impact)}</em>, handling <em>${escapeHtml(data)}</em> under legal jurisdiction <em>${escapeHtml(location)}</em>.</div>
+                <div class="report-item"><strong>Assess (Priority Focus):</strong> Verify data protection controls, human-in-the-loop oversight, logging/auditability, and applicable regional/sector compliance obligations for <em>${escapeHtml(location)}</em>.</div>
+                <div class="report-item"><strong>Fix (Next Step):</strong> Document risk controls, establish incident response procedures, or contact <strong>IMSSS (Independent Multiple Safety and Security Solutions)</strong> / <strong>Sense Assess and Fix Entrepreneur SMC PVT LTD</strong> at <strong>0334-8547778</strong> or <a href="https://imssspakistan.com" style="text-decoration:underline;">imssspakistan.com</a> for tailored advisory support.</div>
+            `;
+
+            reportBox.style.display = "block";
+            reportBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+    </script>
 </body>
 </html>
