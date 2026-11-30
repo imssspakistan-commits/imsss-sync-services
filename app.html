@@ -2,7 +2,7 @@
   AI Compliance Readiness Assessment and Reporting Tool
   
   This single-file application uses Dark Ocean Green + Arial IMSSS styling, 
-  Firebase Firestore for real-time, persistent data storage, 
+  Firebase Firestore for real-time, persistent data storage (when configured), 
   and CryptoJS for generating secure audit hashes. 
   It simulates an AI compliance audit process based on 
   structured regulatory frameworks.
@@ -38,35 +38,40 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, addDoc, setDoc, onSnapshot, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         
-        // Disable log messages for production environment
-        // setLogLevel('Debug'); // Uncomment for debugging
-        
-        // Global Variables provided by the Canvas environment
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        // Global Variables (optional when hosted outside a Firebase canvas)
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'imsss-assessor';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
         const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        window.appId = appId;
+        window.firestoreAddDoc = addDoc;
+        window.firestoreCollection = collection;
+        window.firestoreServerTimestamp = serverTimestamp;
 
         let app;
         let db;
         let auth;
-        let userId = 'anonymous';
+        let userId = 'local-session';
 
         // --- Firebase Initialization and Authentication ---
         window.initFirebase = async () => {
             try {
-                if (Object.keys(firebaseConfig).length === 0) {
-                    console.error("Firebase config is empty. Cannot initialize Firebase.");
-                    document.getElementById('auth-status').textContent = 'Error (config-missing)';
+                if (!firebaseConfig || Object.keys(firebaseConfig).length === 0) {
+                    userId = 'local-session';
+                    window.userId = userId;
+                    window.firebaseReady = false;
+                    document.getElementById('auth-status').textContent = 'Local Mode (No cloud database configured)';
+                    document.getElementById('display-user-id').textContent = userId;
                     return;
                 }
                 
                 app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
                 auth = getAuth(app);
-                window.db = db; // Make db globally accessible for saveAssessment
+                window.db = db;
+                window.firebaseReady = true;
 
                 if (initialAuthToken) {
                     await signInWithCustomToken(auth, initialAuthToken);
@@ -78,19 +83,20 @@
                     if (user) {
                         userId = user.uid;
                         document.getElementById('auth-status').textContent = `Auth Complete. User ID: ${userId.substring(0, 10)}...`;
-                        window.userId = userId; // Make userId globally accessible
-                        // Start listeners or data fetch after auth
+                        window.userId = userId;
                     } else {
-                        // User is signed out (e.g., anonymous sign-in failed or sign-out occurred)
-                        userId = crypto.randomUUID(); // Fallback to a random ID
-                        document.getElementById('auth-status').textContent = 'Auth Failed. Using random ID.';
+                        userId = 'local-session';
+                        document.getElementById('auth-status').textContent = 'Local Mode (Anonymous session)';
                         window.userId = userId;
                     }
                 });
 
             } catch (error) {
-                console.error("Firebase initialization or auth error:", error);
-                document.getElementById('auth-status').textContent = `Error (${error.code || error.message})`;
+                console.warn("Firebase initialization skipped/unavailable:", error);
+                window.firebaseReady = false;
+                window.userId = window.userId || 'local-session';
+                document.getElementById('auth-status').textContent = 'Local Mode (Offline / No Firebase config)';
+                document.getElementById('display-user-id').textContent = window.userId;
             }
         };
 
@@ -240,8 +246,8 @@
                     Run Compliance Assessment
                 </button>
             </form>
-            <p id="auth-status" class="text-xs text-gray-300 text-center mt-4">Initializing Firebase...</p>
-            <p class="text-xs text-gray-300 text-center">User ID: <span id="display-user-id">Loading...</span></p>
+            <p id="auth-status" class="text-xs text-gray-300 text-center mt-4">Initializing session...</p>
+            <p class="text-xs text-gray-300 text-center">User ID: <span id="display-user-id">local-session</span></p>
         </div>
         
         <!-- Main Content Area (Assessment or Report) -->
@@ -332,6 +338,7 @@
                     <div class="bg-surface-dark border border-white/15 p-4 rounded-lg text-sm space-y-1">
                         <p class="text-gray-300">Audit Integrity Hash (SHA-256): <span id="report-integrity-hash" class="font-mono text-xs text-yellow-300 break-all"></span></p>
                         <p class="text-gray-300">Timestamp: <span id="report-timestamp" class="font-mono text-xs text-white"></span></p>
+                        <p id="report-storage-note" class="text-xs text-gray-300"></p>
                     </div>
 
                     <!-- Domain Breakdown (Radar Chart) -->
@@ -400,17 +407,14 @@
         let selectedDomains = [];
         let chartInstance = null;
         
-        // Use a generic placeholder if firebase is not ready
-        window.userId = window.userId || 'placeholder-user'; 
+        window.userId = window.userId || 'local-session';
 
-        // Show the current user ID in the sidebar
         document.addEventListener('DOMContentLoaded', () => {
             const displayUserId = document.getElementById('display-user-id');
-            if (window.userId && window.userId !== 'anonymous') {
-                displayUserId.textContent = window.userId;
-            } else {
-                displayUserId.textContent = 'Authenticating...';
-                
+            displayUserId.textContent = window.userId || 'local-session';
+
+            const authStatusElement = document.getElementById('auth-status');
+            if (authStatusElement) {
                 const authStatusObserver = new MutationObserver(mutations => {
                     mutations.forEach(mutation => {
                         if (mutation.target.textContent.includes('User ID:')) {
@@ -418,14 +422,12 @@
                             if (match && match[1]) {
                                 displayUserId.textContent = match[1];
                             }
+                        } else if (window.userId) {
+                            displayUserId.textContent = window.userId;
                         }
                     });
                 });
-
-                const authStatusElement = document.getElementById('auth-status');
-                if (authStatusElement) {
-                    authStatusObserver.observe(authStatusElement, { childList: true, characterData: true, subtree: true });
-                }
+                authStatusObserver.observe(authStatusElement, { childList: true, characterData: true, subtree: true });
             }
         });
 
@@ -453,7 +455,6 @@
             { domain: "Model Governance and Oversight", text: "Are all compliance documentation and audit logs (including input data, model versions, and training runs) archived and easily accessible for regulatory review?", guidance: "The ability to audit the entire lifecycle is non-negotiable.", actionRequired: "Establish a secure, version-controlled repository (MLOps pipeline) for archiving all model artifacts, logs, and compliance documentation.", baseRisk: 4 },
         ];
 
-        // Utility function to show custom message box
         const showMessageBox = (title, text) => {
             document.getElementById('message-title').textContent = title;
             document.getElementById('message-text').textContent = text;
@@ -465,11 +466,9 @@
         document.getElementById('assessment-form').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            // Reset state
             currentQuestionIndex = 0;
             assessmentResults = [];
             
-            // Collect structured setup data
             const purpose = document.getElementById('system-purpose').value.trim();
             const deployment = document.getElementById('system-deployment').value.trim();
             const impact = document.getElementById('system-impact').value.trim();
@@ -525,11 +524,17 @@
         };
 
         const updateProgressBar = () => {
-            const progress = (currentQuestionIndex / assessmentQuestions.length) * 100;
+            const total = assessmentQuestions.length || 1;
+            const progress = Math.min(100, (currentQuestionIndex / total) * 100);
             document.getElementById('progress-bar').style.width = `${progress}%`;
         };
 
         window.handleAnswer = (score) => {
+            if (currentQuestionIndex >= assessmentQuestions.length) {
+                generateReport();
+                return;
+            }
+
             const q = assessmentQuestions[currentQuestionIndex];
             
             assessmentResults.push({
@@ -560,6 +565,9 @@
                 totalWeightedScore += r.weightedScore;
                 totalPossibleWeightedScore += r.baseRisk;
 
+                if (!domainScores[r.domain]) {
+                    domainScores[r.domain] = { current: 0, possible: 0 };
+                }
                 domainScores[r.domain].current += r.weightedScore;
                 domainScores[r.domain].possible += r.baseRisk;
             });
@@ -600,13 +608,42 @@
                 weightedScore: totalWeightedScore,
                 results: assessmentResults.map(r => ({ q: r.question, s: r.score }))
             });
-            const integrityHash = CryptoJS.SHA256(dataToHash).toString(CryptoJS.enc.Hex);
+
+            const integrityHash = (typeof CryptoJS !== 'undefined' && CryptoJS.SHA256)
+                ? CryptoJS.SHA256(dataToHash).toString(CryptoJS.enc.Hex)
+                : 'SHA256-UNAVAILABLE';
             const reportTimestamp = new Date().toLocaleString();
+            const activeUserId = window.userId || 'local-session';
+            const activeAppId = window.appId || 'imsss-assessor';
+
+            // 1. Always render the report UI first so 11/11 never gets stuck on network/Firebase
+            document.getElementById('assessment-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('report-system-description').textContent = window.combinedDescription || 'AI System Assessment';
+            document.getElementById('report-ai-act-risk').textContent = aiActRisk;
             
-            await saveAssessment({
-                userId: window.userId,
-                appId: appId,
-                timestamp: serverTimestamp(),
+            const riskLevelEl = document.getElementById('report-risk-level');
+            riskLevelEl.textContent = `${calculatedRiskLevel} LIABILITY`;
+            riskLevelEl.className = `text-2xl font-bold mt-1 ${riskColor}`;
+            
+            document.getElementById('report-compliance-score').textContent = `${overallComplianceScore.toFixed(2)}%`;
+            document.getElementById('report-integrity-hash').textContent = integrityHash;
+            document.getElementById('report-timestamp').textContent = reportTimestamp;
+            document.getElementById('report-storage-note').textContent = 'Storage Status: Report generated in browser session.';
+
+            currentQuestionIndex = assessmentQuestions.length;
+            updateProgressBar();
+            
+            renderRemediationPlan();
+            renderRadarChart(domainPercentages);
+
+            document.getElementById('report-screen').classList.remove('hidden');
+            document.getElementById('report-screen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // 2. Optionally attempt Firestore save if configured, without blocking or failing the UI
+            const savedToCloud = await saveAssessment({
+                userId: activeUserId,
+                appId: activeAppId,
                 reportTimestamp: reportTimestamp,
                 systemDescription: systemDescription,
                 combinedDescription: window.combinedDescription,
@@ -620,39 +657,27 @@
                 results: assessmentResults
             });
 
-            document.getElementById('assessment-screen').classList.add('hidden');
-            document.getElementById('report-system-description').textContent = window.combinedDescription;
-            document.getElementById('report-ai-act-risk').textContent = aiActRisk;
-            
-            const riskLevelEl = document.getElementById('report-risk-level');
-            riskLevelEl.textContent = `${calculatedRiskLevel} LIABILITY`;
-            riskLevelEl.className = `text-2xl font-bold mt-1 ${riskColor}`;
-            
-            document.getElementById('report-compliance-score').textContent = `${overallComplianceScore.toFixed(2)}%`;
-            document.getElementById('report-integrity-hash').textContent = integrityHash;
-            document.getElementById('report-timestamp').textContent = reportTimestamp;
-            
-            renderRemediationPlan();
-            renderRadarChart(domainPercentages);
-
-            document.getElementById('report-screen').classList.remove('hidden');
-            updateProgressBar();
+            document.getElementById('report-storage-note').textContent = savedToCloud
+                ? 'Storage Status: Saved to cloud database.'
+                : 'Storage Status: Local browser report ready (no external Firebase database required).';
         };
 
         const saveAssessment = async (data) => {
             try {
-                if (!window.db || !window.userId) {
-                    throw new Error("Firestore not initialized or User ID not available.");
+                if (!window.firebaseReady || !window.db || !window.firestoreAddDoc || !window.firestoreCollection) {
+                    return false;
                 }
-                
-                const collectionPath = `artifacts/${appId}/users/${window.userId}/assessments`;
-                
-                await addDoc(collection(window.db, collectionPath), data);
-                console.log("Assessment saved successfully.");
 
+                const payload = {
+                    ...data,
+                    timestamp: window.firestoreServerTimestamp ? window.firestoreServerTimestamp() : new Date()
+                };
+                const collectionPath = `artifacts/${data.appId}/users/${data.userId}/assessments`;
+                await window.firestoreAddDoc(window.firestoreCollection(window.db, collectionPath), payload);
+                return true;
             } catch (error) {
-                console.error("Error saving assessment to Firestore:", error);
-                showMessageBox("Save Error", "Failed to save the assessment report to the database. Check console for details.");
+                console.warn("Firestore save skipped or failed:", error);
+                return false;
             }
         };
 
@@ -690,6 +715,10 @@
         };
 
         const renderRadarChart = (domainPercentages) => {
+            if (typeof Chart === 'undefined') {
+                return;
+            }
+
             if (chartInstance) {
                 chartInstance.destroy();
             }
@@ -697,9 +726,15 @@
             const labels = Object.keys(domainPercentages);
             const dataValues = Object.values(domainPercentages).map(val => parseFloat(val.toFixed(1)));
             
-            const ctx = document.getElementById('radar-chart').getContext('2d');
+            const canvasEl = document.getElementById('radar-chart');
+            if (!canvasEl) {
+                return;
+            }
+            const ctx = canvasEl.getContext('2d');
             
-            Chart.register(ChartDataLabels);
+            if (typeof ChartDataLabels !== 'undefined') {
+                Chart.register(ChartDataLabels);
+            }
 
             chartInstance = new Chart(ctx, {
                 type: 'radar',
